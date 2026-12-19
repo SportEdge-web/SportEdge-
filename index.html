@@ -1,60 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SportEdge – Live Sports</title>
+<meta name="theme-color" content="#080d18">
+<title>SportEdge – Live Sports Center</title>
 <style>
+:root {
+  --bg:#080d18;
+  --panel:#111c2e;
+  --panel2:#17243a;
+  --line:#283750;
+  --green:#b7ff32;
+  --text:#f4f7fb;
+  --muted:#91a1b8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#101a2b;border-bottom:2px solid #b6ff00}
-.logo{font-size:28px;font-weight:bold}
-.logo span{color:#b6ff00}
-nav{display:flex;gap:22px;padding:16px;overflow:auto;background:#111827}
-nav a{color:white;text-decoration:none;white-space:nowrap}
-main{padding:20px;max-width:1000px;margin:auto}
-h1{font-size:30px}
-h2{color:#b6ff00}
-.panel{background:#121d30;border:1px solid #263650;border-radius:12px;padding:18px;margin:15px 0}
-.match{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #29364b}
-.live{color:#b6ff00;font-weight:bold}
-small{color:#9ba9bd}
-footer{text-align:center;padding:30px;color:#8996aa}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 70% 0%,#1b3450,transparent 40%),var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#0b1422;
+  border-bottom:2px solid var(--green);
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
+.status{font-size:11px;color:var(--green)}
+nav{
+  display:flex;
+  gap:25px;
+  padding:15px 5%;
+  background:#111c2e;
+  overflow:auto;
+  border-bottom:1px solid var(--line);
+}
+nav a{color:#b9c7d9;text-decoration:none;font-size:13px;font-weight:bold;white-space:nowrap}
+nav a:hover{color:var(--green)}
+.container{max-width:1300px;margin:auto;padding:28px 20px}
+.hero{
+  padding:40px;
+  border-radius:18px;
+  background:linear-gradient(115deg,#18314e,#111c2e 65%,#182c20);
+  border:1px solid #344d68;
+  margin-bottom:25px;
+}
+.tag{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,48px);margin:12px 0}
+.hero p{color:#b3c1d3;max-width:550px;line-height:1.6}
+.green{color:var(--green)}
+.section-title{font-size:20px;margin:30px 0 15px}
+.tabs{display:flex;gap:10px;overflow:auto;margin-bottom:18px}
+.tab{
+  padding:12px 20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:#b8c5d7;
+  font-weight:bold;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.tab.active{background:#263b22;border-color:var(--green);color:var(--green)}
+.grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+.card{
+  background:linear-gradient(145deg,#142137,#0e1726);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+}
+.card-header{
+  padding:17px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  font-size:13px;
+}
+.card-header small{color:var(--muted)}
+.empty{text-align:center;padding:35px 20px}
+.empty .icon{font-size:35px;margin-bottom:12px}
+.empty p{color:var(--muted);font-size:13px;line-height:1.6}
+.league{
+  display:flex;
+  align-items:center;
+  padding:13px 15px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  gap:12px;
+}
+.league:last-child{border:0}
+.league small{margin-left:auto;color:var(--muted)}
+.flag{font-size:19px}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.feature{
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.feature .icon{font-size:25px}
+.feature h3{font-size:15px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6}
+.banner{
+  margin-top:25px;
+  padding:23px;
+  border-radius:14px;
+  background:linear-gradient(100deg,#1a2c20,#142137);
+  border:1px solid #405b32;
+}
+footer{
+  border-top:1px solid var(--line);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+@media(max-width:750px){
+  .grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .hero{padding:25px}
+  header{padding:16px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">SPORT<span>EDGE</span></div>
-<small>THE WORLD OF SPORTS</small></header>
+
+<header>
+  <div class="logo">SPORT<span>EDGE</span></div>
+  <div class="status">● SPORTS CENTER</div>
+</header>
+
 <nav>
-<a href="#fussball">Fußball</a>
-<a href="#nba">NBA</a>
-<a href="#nhl">NHL</a>
-<a href="#news">News</a>
+  <a href="#fussball">FUSSBALL</a>
+  <a href="#nba">NBA</a>
+  <a href="#nhl">NHL</a>
+  <a href="#news">NEWS</a>
+  <a href="#statistiken">STATISTIKEN</a>
 </nav>
-<main>
-<h1>Dein Sport. Deine Ergebnisse.</h1>
-<p><small>Alle wichtigen Sportmomente an einem Ort.</small></p>
-<section class="panel" id="fussball">
-<h2>⚽ Fußball</h2>
-<div class="match"><span>Bundesliga</span><span class="live">SPIELPLAN</span></div>
-<div class="match"><span>Premier League</span><span>England</span></div>
-<div class="match"><span>La Liga</span><span>Spanien</span></div>
-<div class="match"><span>Serie A</span><span>Italien</span></div>
-<div class="match"><span>Champions League</span><span>Europa</span></div>
+
+<div class="container">
+
+<section class="hero">
+  <div class="tag">YOUR WORLD. YOUR GAME.</div>
+  <h1>Jeder Spieltag.<br><span class="green">Ein Überblick.</span></h1>
+  <p>Alle wichtigen Fußballligen, die NBA und NHL. Ergebnisse, Spielpläne, Tabellen und Sport-News an einem Ort.</p>
 </section>
-<section class="panel" id="nba">
-<h2>🏀 NBA</h2>
-<p>Spielstände · Tabellen · Teams</p>
+
+<h2 class="section-title">Deine Sportwelt</h2>
+
+<div class="tabs">
+  <button class="tab active" onclick="showSport('football',this)">⚽ Fußball</button>
+  <button class="tab" onclick="showSport('nba',this)">🏀 NBA</button>
+  <button class="tab" onclick="showSport('nhl',this)">🏒 NHL</button>
+</div>
+
+<div class="grid" id="fussball">
+
+<section class="card">
+  <div class="card-header">
+    <span id="matchTitle">⚽ SPIEL-CENTER · FUSSBALL</span>
+    <small>SPORTEDGE</small>
+  </div>
+  <div class="empty">
+    <div class="icon" id="sportIcon">⚽</div>
+    <strong id="sportMessage">Dein Spieltag auf einen Blick</strong>
+    <p>Hier erscheinen die aktuellen Spiele und Live-Ergebnisse, sobald die Datenanbindung aktiviert ist.</p>
+  </div>
 </section>
-<section class="panel" id="nhl">
-<h2>🏒 NHL</h2>
-<p>Ergebnisse · Spielplan · Tabellen</p>
+
+<section class="card">
+  <div class="card-header">
+    <span id="leagueTitle">TOP-WETTBEWERBE</span>
+    <small>ALLE LIGEN</small>
+  </div>
+  <div id="leagueList">
+    <div class="league"><span class="flag">🇩🇪</span> Bundesliga <small>Deutschland</small></div>
+    <div class="league"><span class="flag">🏴</span> Premier League <small>England</small></div>
+    <div class="league"><span class="flag">🇪🇸</span> La Liga <small>Spanien</small></div>
+    <div class="league"><span class="flag">🇮🇹</span> Serie A <small>Italien</small></div>
+    <div class="league"><span class="flag">🇫🇷</span> Ligue 1 <small>Frankreich</small></div>
+    <div class="league"><span class="flag">🌍</span> Champions League <small>Europa</small></div>
+    <div class="league"><span class="flag">🌍</span> Europa League <small>Europa</small></div>
+    <div class="league"><span class="flag">🇺🇸</span> MLS <small>USA</small></div>
+  </div>
 </section>
-<section class="panel" id="news">
-<h2>SPORTEDGE NEWS</h2>
-<p>Deine Sportwelt. Alles im Überblick.</p>
-</section>
-</main>
-<footer>SPORTEDGE © 2026</footer>
+
+</div>
+
+<h2 class="section-title" id="statistiken">Mehr als nur Ergebnisse</h2>
+
+<div class="features">
+  <div class="feature">
+    <div class="icon">📊</div>
+    <h3>Tabellen & Statistiken</h3>
+    <p>Platzierungen, Formkurven und Teamwerte im Überblick.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">⭐</div>
+    <h3>Deine Favoriten</h3>
+    <p>Lieblingsteams und Wettbewerbe schnell wiederfinden.</p>
+  </div>
+  <div class="feature" id="news">
+    <div class="icon">⚡</div>
+    <h3>Sport-News</h3>
+    <p>Die wichtigsten Geschichten aus Fußball, NBA und NHL.</p>
+  </div>
+</div>
+
+<div class="banner">
+  <strong>SPORTEDGE – IMMER NAH AM SPIEL.</strong>
+  <p>Deine Sportwelt. Alles im Überblick.</p>
+</div>
+
+</div>
+
+<footer>
+  SPORTEDGE © 2026 · YOUR WORLD. YOUR GAME.
+</footer>
+
+<script>
+const sports = {
+  football:{
+    icon:"⚽",
+    title:"⚽ SPIEL-CENTER · FUSSBALL",
+    message:"Dein Spieltag auf einen Blick",
+    heading:"TOP-WETTBEWERBE",
+    leagues:[
+      ["🇩🇪","Bundesliga","Deutschland"],
+      ["🏴","Premier League","England"],
+      ["🇪🇸","La Liga","Spanien"],
+      ["🇮🇹","Serie A","Italien"],
+      ["🇫🇷","Ligue 1","Frankreich"],
+      ["🌍","Champions League","Europa"],
+      ["🌍","Europa League","Europa"],
+      ["🇺🇸","MLS","USA"]
+    ]
+  },
+  nba:{
+    icon:"🏀",
+    title:"🏀 SPIEL-CENTER · NBA",
+    message:"Alles rund um die NBA",
+    heading:"NBA · KONFERENZEN",
+    leagues:[
+      ["🏀","Eastern Conference","USA"],
+      ["🏀","Western Conference","USA"],
+      ["🏆","NBA Playoffs","USA"]
+    ]
+  },
+  nhl:{
+    icon:"🏒",
+    title:"🏒 SPIEL-CENTER · NHL",
+    message:"Alles rund um die NHL",
+    heading:"NHL · DIVISIONEN",
+    leagues:[
+      ["🏒","Atlantic Division","Eastern"],
+      ["🏒","Metropolitan Division","Eastern"],
+      ["🏒","Central Division","Western"],
+      ["🏒","Pacific Division","Western"]
+    ]
+  }
+};
+
+function showSport(sport,button){
+  document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+  button.classList.add("active");
+
+  const item=sports[sport];
+
+  document.getElementById("sportIcon").textContent=item.icon;
+  document.getElementById("matchTitle").textContent=item.title;
+  document.getElementById("sportMessage").textContent=item.message;
+  document.getElementById("leagueTitle").textContent=item.heading;
+
+  document.getElementById("leagueList").innerHTML=
+    item.leagues.map(league=>
+      '<div class="league"><span class="flag">'+league[0]+'</span>'+
+      league[1]+'<small>'+league[2]+'</small></div>'
+    ).join("");
+}
+</script>
+
 </body>
 </html>
