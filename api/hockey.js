@@ -1,0 +1,10 @@
+export default async function handler(req,res){
+res.setHeader("Cache-Control","s-maxage=60, stale-while-revalidate=120");
+const key=process.env.HOCKEY_API_KEY||process.env.API_FOOTBALL_KEY;
+if(!key)return res.status(500).json({error:"API key missing",message:"API-Sports-Key als HOCKEY_API_KEY in Vercel hinterlegen."});
+const names={nhl:"NHL",ahl:"AHL",del:"DEL",shl:"SHL",liiga:"Liiga",nl:"National League",czech:"Czech Extraliga",ice:"ICE Hockey League"};
+const slug=String(req.query?.league||"nhl").toLowerCase(),type=req.query?.type==="standings"?"standings":"games";
+if(!names[slug])return res.status(400).json({error:"Unknown league"});
+async function get(path,params){const u=new URL("https://v1.hockey.api-sports.io/"+path);Object.entries(params).forEach(([k,v])=>{if(v)u.searchParams.set(k,String(v))});const r=await fetch(u,{headers:{"x-apisports-key":key}});const d=await r.json();if(!r.ok||d.errors&&Object.keys(d.errors).length)throw new Error(JSON.stringify(d.errors||d));return d}
+try{const found=await get("leagues",{search:names[slug]}),ls=found.response||[],entry=ls.find(x=>(x.league?.name||x.name||"").toLowerCase()===names[slug].toLowerCase())||ls[0],league=entry?.league||entry;if(!league?.id)return res.status(404).json({error:"League not found",message:names[slug]+" nicht beim Anbieter gefunden"});const seasons=entry.seasons||league.seasons||[],season=String(req.query?.season||seasons.map(x=>Number(x.year||x)).filter(Boolean).sort((a,b)=>b-a)[0]||new Date().getFullYear());const data=await get(type,{league:league.id,season,...(type==="games"?{date:req.query?.date||new Date().toISOString().slice(0,10)}:{})});if(type==="standings")return res.status(200).json(data);const response=(data.response||[]).map(x=>{const g=x.game||x,teams=x.teams||{},scores=x.scores||{};return{fixture:{date:g.date||g.timestamp,status:g.status||{}},league:{name:league.name||names[slug],country:league.country||""},teams,goals:{home:scores.home?.total??scores.home??null,away:scores.away?.total??scores.away??null}}});return res.status(200).json({...data,response})}catch(e){return res.status(502).json({error:"Hockey API request failed",message:e.message})}
+}
